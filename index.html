@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>나만의 마법 매거진</title>
+    <style>
+        /* 1. 기본 설정 및 테마 변수 */
+        :root {
+            --bg-color: #f4f4f0;
+            --text-color: #222;
+            --point-color: #e11d48;
+            --border-color: #333;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Pretendard', 'Georgia', serif; background-color: var(--bg-color); color: var(--text-color); padding: 20px; }
+
+        /* =========================================
+           [실습 1] CSS Grid 메인 레이아웃 만들기
+           ========================================= */
+        .magazine-layout {
+            max-width: 1200px;
+            margin: 0 auto;
+            border: 4px solid var(--border-color);
+            padding: 20px;
+            
+            /* TODO 1: 여기를 Grid로 만들고, 가로를 3등분(1fr 2fr 1fr) 하세요. 간격은 20px! */
+            .container {
+             display: grid;
+             grid-template-columns: 1fr 2fr 1fr;
+             gap: 20px;
+            }
+            
+        }
+
+        header {
+            /* TODO 2: 헤더가 첫 칸부터 끝 칸까지 전체 너비를 차지하게 하세요. */
+            grid-column: 1 / 4;
+            text-align: center;
+            border-bottom: 4px solid var(--border-color);
+            padding-bottom: 20px; margin-bottom: 20px;
+        }
+        header h1 { font-size: 3rem; font-weight: 900; }
+        
+        aside { padding: 10px; }
+        main { border-left: 1px solid var(--border-color); border-right: 1px solid var(--border-color); padding: 0 20px; }
+
+        /* =========================================
+           [실습 2] 내부 기사 카드 Grid 배열
+           ========================================= */
+        .article-grid {
+            /* TODO 3: 메인 영역 내부 기사들도 Grid로 만드세요 (1fr 1fr 2단 구성, 간격 15px) */
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        /* 기사 카드 스타일 및 Transition (마우스 오버 효과) */
+        .magic-card {
+            border-bottom: 1px solid #ccc; padding-bottom: 15px; overflow: hidden;
+            /* TODO 4: 마우스를 올렸을 때 부드럽게 위로 살짝 떠오르도록 Transition과 transform을 추가해보세요. */
+            transition: 0.3s ease-in;
+        }
+        .magic-card:hover {
+            transform: translateY(10px);
+        }
+        
+
+        /* =========================================
+           [실습 3] @keyframes 애니메이션 만들기
+           ========================================= */
+        .ticker-wrap { width: 100%; overflow: hidden; background: var(--border-color); color: #fff; padding: 10px 0; margin-bottom: 20px; }
+        .ticker-move {
+            display: inline-block; white-space: nowrap;
+            /* TODO 5: 아래 만든 slide-left 애니메이션을 10초 동안 무한 반복(infinite) 선형(linear)으로 적용하세요. */
+            animation: slide-left 10s linear infinite;
+        }
+        
+        /* 텍스트가 흘러가는 애니메이션 */
+        @keyframes slide-left {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* NEW 뱃지 깜빡임 애니메이션 */
+        .badge-new {
+            display: inline-block; background: var(--point-color); color: white; padding: 2px 8px; font-size: 0.8rem; border-radius: 12px; margin-bottom: 10px;
+            /* TODO 6: 여기에 직접 새로운 @keyframes를 만들어 적용해보세요! (예: 둥둥 뜨기, 깜빡이기) */
+            @keyframes floating {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+           100% { transform: translateY(0); }
+           .floating-item {
+           animation: floating 3s ease-in-out infinite;
+           }
+        }
+    }
+
+        /* 반응형 모바일 설정 */
+        @media (max-width: 800px) {
+            .magazine-layout { grid-template-columns: 1fr; }
+            header { grid-column: 1; }
+            main { border: none; padding: 0; margin: 20px 0; }
+            .article-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="magazine-layout">
+        <header>
+            <h1>인생에 한번쯤 가봐여하는곳 발리</h1>
+            <p>Vol. 1 | 2026. 04. XX | 내가 직접 큐레이션한 소식</p>
+        </header>
+
+        <!-- 흘러가는 속보 -->
+        <div class="ticker-wrap" style="grid-column: 1 / -1;">
+            <div class="ticker-move">🔥 [속보] 인생이 힘들때 떠나고 싶은 여행지 🔥</div>
+        </div>
+
+        <aside>
+            <h2 style="border-bottom: 2px solid var(--point-color); margin-bottom: 15px;">Profile</h2>
+            <div style="background: #fff; padding: 15px; border: 1px solid #ddd;">
+                <h4>로맨틱한 선셋명소로 유명한 관광지 섬 발리에 대해 소개해보려합니다.</h4>
+                <p style="font-size: 0.9rem; color: #666;">많은 해외 중 발리를 꼭 한번 가고 싶어 고른 여행지</p>
+            </div>
+        </aside>
+
+        <main>
+            <div class="article-grid">
+                <!-- 기사 카드 1 -->
+                <article class="magic-card">
+                    <span class="badge-new">NEW</span>
+                    <img src="[https://images.unsplash.com/photo-1495020689067-958852a7765e?w=500&fit=crop](https://images.unsplash.com/photo-1495020689067-958852a7765e?w=500&fit=crop)" alt="기사 썸네일">
+                    <h3 style="font-size: 1.1rem; margin: 10px 0;">633만명이 방문한 곳??</h3>
+                    <p style="font-size: 0.9rem; color: #555;">이국적인 분위기와 아름다운 자연관광으로 많은 관광객들에게 사랑받고 있는 섬 발리. 이곳은 성수기때 어딜봐도 
+                        커플들로 꽉 차 있는 커플지옥 섬입니다. 하지만 사람이 많은만큼 이곳에 선셋은 아름답기로 소문나 있습니다. 
+                         실제 이곳을 방문하는 관광객들은 2024년 633만명으로 기록되있습니다. 
+                          모두가 즐겨찾는 발리 2026년도에는 얼마나 많은 관광객들이 방문할지 기대됩니다.</p>
+                </article>
+
+                <!-- 기사 카드 2 -->
+                <article class="magic-card">
+                    <span class="badge-new" style="background:#3b82f6;">HOT</span>
+                    <img src="[https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=500&fit=crop](https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=500&fit=crop)" alt="기사 썸네일">
+                    <h3 style="font-size: 1.1rem; margin: 10px 0;">인생 사진 명소</h3>
+                    <p style="font-size: 0.9rem; color: #555;">발리에는 다양한 명소들이 있지만, 그 중에서도 가장 유명하고 인기 있는 곳들을 소개해드리겠습니다.
+                        그곳은 바로 '발리스윙'입니다.
+                        발리스윙은 시원한 바람과 함께 높이 올라가는 짜릿함과 해질 때의 아름다운 풍경으로 유명합니다.
+                        방문하는 관광객들마다 사진촬영으로 sns에 올려 폭발적인 좋아요를 받았다고 합니다. 
+                        이제ㅐ 발리스윙은 하나의 관광지를 넘어 대표적인 문화로 자리잡았습니다.
+                    </p>
+                </article>
+            </div>
+        </main>
+
+        <aside>
+            <h2 style="border-bottom: 2px solid var(--point-color); margin-bottom: 15px;">Ad</h2>
+            <div style="background: #333; color: #fff; height: 250px; display: flex; align-items: center; justify-content: center; text-align: center;">
+                <p>배너 광고<br>영역</p>
+            </div>
+        </aside>
+    </div>
+
+</body>
+</html>
